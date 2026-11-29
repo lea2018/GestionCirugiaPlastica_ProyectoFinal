@@ -61,7 +61,7 @@ namespace GestionCirugiaPlastica.WinForms.Controls
             _btnRefresh.Location = new Point(0, 0);
             _btnRefresh.Margin = new Padding(0, 0, 8, 6);
             _btnRefresh.Name = "_btnRefresh";
-            _btnRefresh.Size = new Size(86, 36);
+            _btnRefresh.Size = new Size(86, 35);
             _btnRefresh.TabIndex = 0;
             _btnRefresh.Text = "Actualizar";
             _btnRefresh.UseVisualStyleBackColor = false;
@@ -77,7 +77,7 @@ namespace GestionCirugiaPlastica.WinForms.Controls
             _btnMarkAllRead.Location = new Point(94, 0);
             _btnMarkAllRead.Margin = new Padding(0, 0, 8, 6);
             _btnMarkAllRead.Name = "_btnMarkAllRead";
-            _btnMarkAllRead.Size = new Size(193, 36);
+            _btnMarkAllRead.Size = new Size(183, 35);
             _btnMarkAllRead.TabIndex = 1;
             _btnMarkAllRead.Text = "Marcar todas como leídas";
             _btnMarkAllRead.UseVisualStyleBackColor = false;
@@ -90,10 +90,10 @@ namespace GestionCirugiaPlastica.WinForms.Controls
             _btnMarkSelectedRead.FlatStyle = FlatStyle.Flat;
             _btnMarkSelectedRead.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             _btnMarkSelectedRead.ForeColor = Color.FromArgb(158, 110, 121);
-            _btnMarkSelectedRead.Location = new Point(295, 0);
+            _btnMarkSelectedRead.Location = new Point(285, 0);
             _btnMarkSelectedRead.Margin = new Padding(0, 0, 8, 6);
             _btnMarkSelectedRead.Name = "_btnMarkSelectedRead";
-            _btnMarkSelectedRead.Size = new Size(216, 36);
+            _btnMarkSelectedRead.Size = new Size(194, 35);
             _btnMarkSelectedRead.TabIndex = 2;
             _btnMarkSelectedRead.Text = "Marcar seleccionada como leída";
             _btnMarkSelectedRead.UseVisualStyleBackColor = false;

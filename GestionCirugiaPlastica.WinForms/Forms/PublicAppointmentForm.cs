@@ -270,4 +270,9 @@ internal partial class PublicAppointmentForm : Form
     {
 
     }
+
+    private void _headerPanel_Paint(object sender, PaintEventArgs e)
+    {
+
+    }
 }

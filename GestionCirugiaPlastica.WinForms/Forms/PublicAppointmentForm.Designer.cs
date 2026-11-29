@@ -104,6 +104,11 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlCancelPhone.SuspendLayout();
             SuspendLayout();
             // 
+            // _errorProvider
+            // 
+            _errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            _errorProvider.ContainerControl = this;
+            // 
             // _headerPanel
             // 
             _headerPanel.BackColor = Color.White;
@@ -113,8 +118,9 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _headerPanel.Location = new Point(0, 0);
             _headerPanel.Name = "_headerPanel";
             _headerPanel.Padding = new Padding(26, 16, 26, 10);
-            _headerPanel.Size = new Size(804, 100);
+            _headerPanel.Size = new Size(777, 100);
             _headerPanel.TabIndex = 1;
+            _headerPanel.Paint += _headerPanel_Paint;
             // 
             // _headerTitleLabel
             // 
@@ -123,7 +129,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _headerTitleLabel.ForeColor = Color.FromArgb(54, 56, 58);
             _headerTitleLabel.Location = new Point(26, 43);
             _headerTitleLabel.Name = "_headerTitleLabel";
-            _headerTitleLabel.Size = new Size(752, 39);
+            _headerTitleLabel.Size = new Size(725, 35);
             _headerTitleLabel.TabIndex = 0;
             _headerTitleLabel.Text = "Solicita o cancela una cita";
             // 
@@ -133,7 +139,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _headerSubtitleLabel.ForeColor = Color.FromArgb(158, 154, 155);
             _headerSubtitleLabel.Location = new Point(26, 16);
             _headerSubtitleLabel.Name = "_headerSubtitleLabel";
-            _headerSubtitleLabel.Size = new Size(752, 27);
+            _headerSubtitleLabel.Size = new Size(725, 27);
             _headerSubtitleLabel.TabIndex = 1;
             _headerSubtitleLabel.Text = "Tanger Clinic · Plastic Surgery";
             // 
@@ -146,7 +152,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _tabs.Name = "_tabs";
             _tabs.Padding = new Point(16, 8);
             _tabs.SelectedIndex = 0;
-            _tabs.Size = new Size(804, 541);
+            _tabs.Size = new Size(777, 584);
             _tabs.TabIndex = 0;
             // 
             // _bookingTab
@@ -156,7 +162,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _bookingTab.Location = new Point(4, 36);
             _bookingTab.Name = "_bookingTab";
             _bookingTab.Padding = new Padding(18);
-            _bookingTab.Size = new Size(796, 501);
+            _bookingTab.Size = new Size(769, 544);
             _bookingTab.TabIndex = 0;
             _bookingTab.Text = "Solicitar cita";
             // 
@@ -170,7 +176,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _bookingContent.Dock = DockStyle.Fill;
             _bookingContent.Location = new Point(18, 18);
             _bookingContent.Name = "_bookingContent";
-            _bookingContent.Size = new Size(760, 465);
+            _bookingContent.Size = new Size(733, 508);
             _bookingContent.TabIndex = 0;
             // 
             // _bookingMessage
@@ -180,7 +186,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _bookingMessage.Location = new Point(0, 489);
             _bookingMessage.Name = "_bookingMessage";
             _bookingMessage.Padding = new Padding(4);
-            _bookingMessage.Size = new Size(743, 72);
+            _bookingMessage.Size = new Size(716, 72);
             _bookingMessage.TabIndex = 2;
             // 
             // _bookActions
@@ -190,7 +196,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _bookActions.Location = new Point(0, 439);
             _bookActions.Name = "_bookActions";
             _bookActions.Padding = new Padding(0, 8, 0, 0);
-            _bookActions.Size = new Size(743, 50);
+            _bookActions.Size = new Size(716, 50);
             _bookActions.TabIndex = 1;
             // 
             // _bookButton
@@ -204,7 +210,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _bookButton.Location = new Point(3, 11);
             _bookButton.Name = "_bookButton";
             _bookButton.Padding = new Padding(12, 4, 12, 4);
-            _bookButton.Size = new Size(134, 40);
+            _bookButton.Size = new Size(134, 39);
             _bookButton.TabIndex = 0;
             _bookButton.Text = "Solicitar cita";
             _bookButton.UseVisualStyleBackColor = false;
@@ -233,7 +239,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _bookingFields.RowStyles.Add(new RowStyle());
             _bookingFields.RowStyles.Add(new RowStyle());
             _bookingFields.RowStyles.Add(new RowStyle());
-            _bookingFields.Size = new Size(743, 439);
+            _bookingFields.Size = new Size(716, 439);
             _bookingFields.TabIndex = 0;
             // 
             // _pnlName
@@ -245,7 +251,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlName.Margin = new Padding(2);
             _pnlName.Name = "_pnlName";
             _pnlName.Padding = new Padding(5, 4, 12, 4);
-            _pnlName.Size = new Size(367, 76);
+            _pnlName.Size = new Size(354, 76);
             _pnlName.TabIndex = 0;
             // 
             // _name
@@ -258,7 +264,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _name.Margin = new Padding(0, 3, 0, 0);
             _name.Name = "_name";
             _name.PlaceholderText = "Nombre *";
-            _name.Size = new Size(350, 25);
+            _name.Size = new Size(337, 25);
             _name.TabIndex = 1;
             // 
             // _lblName
@@ -268,7 +274,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblName.ForeColor = Color.FromArgb(54, 56, 58);
             _lblName.Location = new Point(5, 4);
             _lblName.Name = "_lblName";
-            _lblName.Size = new Size(350, 24);
+            _lblName.Size = new Size(337, 24);
             _lblName.TabIndex = 0;
             _lblName.Text = "Nombre";
             // 
@@ -277,11 +283,11 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlSurname.Controls.Add(_surname);
             _pnlSurname.Controls.Add(_lblSurname);
             _pnlSurname.Dock = DockStyle.Fill;
-            _pnlSurname.Location = new Point(373, 2);
+            _pnlSurname.Location = new Point(360, 2);
             _pnlSurname.Margin = new Padding(2);
             _pnlSurname.Name = "_pnlSurname";
             _pnlSurname.Padding = new Padding(5, 4, 12, 4);
-            _pnlSurname.Size = new Size(368, 76);
+            _pnlSurname.Size = new Size(354, 76);
             _pnlSurname.TabIndex = 1;
             // 
             // _surname
@@ -294,7 +300,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _surname.Margin = new Padding(0, 3, 0, 0);
             _surname.Name = "_surname";
             _surname.PlaceholderText = "Apellido *";
-            _surname.Size = new Size(351, 25);
+            _surname.Size = new Size(337, 25);
             _surname.TabIndex = 1;
             // 
             // _lblSurname
@@ -304,7 +310,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblSurname.ForeColor = Color.FromArgb(54, 56, 58);
             _lblSurname.Location = new Point(5, 4);
             _lblSurname.Name = "_lblSurname";
-            _lblSurname.Size = new Size(351, 24);
+            _lblSurname.Size = new Size(337, 24);
             _lblSurname.TabIndex = 0;
             _lblSurname.Text = "Apellido";
             // 
@@ -317,7 +323,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlId.Margin = new Padding(2);
             _pnlId.Name = "_pnlId";
             _pnlId.Padding = new Padding(5, 4, 12, 4);
-            _pnlId.Size = new Size(367, 76);
+            _pnlId.Size = new Size(354, 76);
             _pnlId.TabIndex = 2;
             // 
             // _id
@@ -330,7 +336,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _id.Margin = new Padding(0, 3, 0, 0);
             _id.Name = "_id";
             _id.PlaceholderText = "Cédula (opcional)";
-            _id.Size = new Size(350, 25);
+            _id.Size = new Size(337, 25);
             _id.TabIndex = 1;
             // 
             // _lblId
@@ -340,7 +346,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblId.ForeColor = Color.FromArgb(54, 56, 58);
             _lblId.Location = new Point(5, 4);
             _lblId.Name = "_lblId";
-            _lblId.Size = new Size(350, 24);
+            _lblId.Size = new Size(337, 24);
             _lblId.TabIndex = 0;
             _lblId.Text = "Cédula (opcional)";
             // 
@@ -349,11 +355,11 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlPhone.Controls.Add(_phone);
             _pnlPhone.Controls.Add(_lblPhone);
             _pnlPhone.Dock = DockStyle.Fill;
-            _pnlPhone.Location = new Point(373, 82);
+            _pnlPhone.Location = new Point(360, 82);
             _pnlPhone.Margin = new Padding(2);
             _pnlPhone.Name = "_pnlPhone";
             _pnlPhone.Padding = new Padding(5, 4, 12, 4);
-            _pnlPhone.Size = new Size(368, 76);
+            _pnlPhone.Size = new Size(354, 76);
             _pnlPhone.TabIndex = 3;
             // 
             // _phone
@@ -366,7 +372,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _phone.Margin = new Padding(0, 3, 0, 0);
             _phone.Name = "_phone";
             _phone.PlaceholderText = "Teléfono (opcional)";
-            _phone.Size = new Size(351, 25);
+            _phone.Size = new Size(337, 25);
             _phone.TabIndex = 1;
             // 
             // _lblPhone
@@ -376,7 +382,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblPhone.ForeColor = Color.FromArgb(54, 56, 58);
             _lblPhone.Location = new Point(5, 4);
             _lblPhone.Name = "_lblPhone";
-            _lblPhone.Size = new Size(351, 24);
+            _lblPhone.Size = new Size(337, 24);
             _lblPhone.TabIndex = 0;
             _lblPhone.Text = "Teléfono (opcional)";
             // 
@@ -389,7 +395,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlEmail.Margin = new Padding(2);
             _pnlEmail.Name = "_pnlEmail";
             _pnlEmail.Padding = new Padding(5, 4, 12, 4);
-            _pnlEmail.Size = new Size(367, 76);
+            _pnlEmail.Size = new Size(354, 76);
             _pnlEmail.TabIndex = 4;
             // 
             // _email
@@ -402,7 +408,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _email.Margin = new Padding(0, 3, 0, 0);
             _email.Name = "_email";
             _email.PlaceholderText = "Correo electrónico (opcional)";
-            _email.Size = new Size(350, 25);
+            _email.Size = new Size(337, 25);
             _email.TabIndex = 1;
             // 
             // _lblEmail
@@ -412,7 +418,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblEmail.ForeColor = Color.FromArgb(54, 56, 58);
             _lblEmail.Location = new Point(5, 4);
             _lblEmail.Name = "_lblEmail";
-            _lblEmail.Size = new Size(350, 24);
+            _lblEmail.Size = new Size(337, 24);
             _lblEmail.TabIndex = 0;
             _lblEmail.Text = "Correo electrónico (opcional)";
             // 
@@ -421,11 +427,11 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlDate.Controls.Add(_date);
             _pnlDate.Controls.Add(_lblDate);
             _pnlDate.Dock = DockStyle.Fill;
-            _pnlDate.Location = new Point(373, 162);
+            _pnlDate.Location = new Point(360, 162);
             _pnlDate.Margin = new Padding(2);
             _pnlDate.Name = "_pnlDate";
             _pnlDate.Padding = new Padding(5, 4, 12, 4);
-            _pnlDate.Size = new Size(368, 76);
+            _pnlDate.Size = new Size(354, 76);
             _pnlDate.TabIndex = 5;
             // 
             // _date
@@ -438,7 +444,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _date.Location = new Point(5, 28);
             _date.Margin = new Padding(0, 3, 0, 0);
             _date.Name = "_date";
-            _date.Size = new Size(351, 25);
+            _date.Size = new Size(337, 25);
             _date.TabIndex = 1;
             // 
             // _lblDate
@@ -448,7 +454,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblDate.ForeColor = Color.FromArgb(54, 56, 58);
             _lblDate.Location = new Point(5, 4);
             _lblDate.Name = "_lblDate";
-            _lblDate.Size = new Size(351, 24);
+            _lblDate.Size = new Size(337, 24);
             _lblDate.TabIndex = 0;
             _lblDate.Text = "Fecha y hora";
             // 
@@ -461,7 +467,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlReason.Margin = new Padding(2);
             _pnlReason.Name = "_pnlReason";
             _pnlReason.Padding = new Padding(5, 4, 12, 4);
-            _pnlReason.Size = new Size(367, 76);
+            _pnlReason.Size = new Size(354, 76);
             _pnlReason.TabIndex = 6;
             // 
             // _reason
@@ -475,7 +481,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _reason.Location = new Point(5, 28);
             _reason.Margin = new Padding(0, 3, 0, 0);
             _reason.Name = "_reason";
-            _reason.Size = new Size(350, 25);
+            _reason.Size = new Size(337, 25);
             _reason.TabIndex = 1;
             // 
             // _lblReason
@@ -485,7 +491,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblReason.ForeColor = Color.FromArgb(54, 56, 58);
             _lblReason.Location = new Point(5, 4);
             _lblReason.Name = "_lblReason";
-            _lblReason.Size = new Size(350, 24);
+            _lblReason.Size = new Size(337, 24);
             _lblReason.TabIndex = 0;
             _lblReason.Text = "Motivo";
             // 
@@ -499,7 +505,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlNotes.Margin = new Padding(2);
             _pnlNotes.Name = "_pnlNotes";
             _pnlNotes.Padding = new Padding(5, 4, 12, 4);
-            _pnlNotes.Size = new Size(739, 115);
+            _pnlNotes.Size = new Size(712, 115);
             _pnlNotes.TabIndex = 7;
             // 
             // _notes
@@ -513,7 +519,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _notes.Multiline = true;
             _notes.Name = "_notes";
             _notes.PlaceholderText = "Información adicional";
-            _notes.Size = new Size(722, 75);
+            _notes.Size = new Size(695, 75);
             _notes.TabIndex = 1;
             // 
             // _lblNotes
@@ -523,7 +529,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblNotes.ForeColor = Color.FromArgb(54, 56, 58);
             _lblNotes.Location = new Point(5, 4);
             _lblNotes.Name = "_lblNotes";
-            _lblNotes.Size = new Size(722, 24);
+            _lblNotes.Size = new Size(695, 24);
             _lblNotes.TabIndex = 0;
             _lblNotes.Text = "Información adicional";
             // 
@@ -531,10 +537,10 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             // 
             _cancelTab.BackColor = Color.White;
             _cancelTab.Controls.Add(_cancelContent);
-            _cancelTab.Location = new Point(4, 36);
+            _cancelTab.Location = new Point(4, 34);
             _cancelTab.Name = "_cancelTab";
             _cancelTab.Padding = new Padding(18);
-            _cancelTab.Size = new Size(796, 501);
+            _cancelTab.Size = new Size(796, 503);
             _cancelTab.TabIndex = 1;
             _cancelTab.Text = "Cancelar cita";
             // 
@@ -548,12 +554,12 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _cancelContent.Dock = DockStyle.Fill;
             _cancelContent.Location = new Point(18, 18);
             _cancelContent.Name = "_cancelContent";
-            _cancelContent.Size = new Size(760, 465);
+            _cancelContent.Size = new Size(760, 467);
             _cancelContent.TabIndex = 0;
             _cancelContent.Paint += _cancelContent_Paint;
-            //
+            // 
             // _cancelMessage
-            //
+            // 
             _cancelMessage.Dock = DockStyle.Top;
             _cancelMessage.ForeColor = Color.FromArgb(158, 110, 121);
             _cancelMessage.Location = new Point(0, 338);
@@ -728,14 +734,12 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _lblCancelPhone.TabIndex = 0;
             _lblCancelPhone.Text = "Teléfono";
             // 
-            _errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
-            _errorProvider.ContainerControl = this;
             // PublicAppointmentForm
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(246, 244, 243);
-            ClientSize = new Size(804, 641);
+            ClientSize = new Size(777, 684);
             Controls.Add(_tabs);
             Controls.Add(_headerPanel);
             Font = new Font("Segoe UI", 10F);
@@ -743,6 +747,7 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             Name = "PublicAppointmentForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Agendar una cita | Tanger Clinic";
+            ((System.ComponentModel.ISupportInitialize)_errorProvider).EndInit();
             _headerPanel.ResumeLayout(false);
             _tabs.ResumeLayout(false);
             _bookingTab.ResumeLayout(false);
@@ -778,7 +783,6 @@ namespace GestionCirugiaPlastica.WinForms.Forms
             _pnlCancelId.PerformLayout();
             _pnlCancelPhone.ResumeLayout(false);
             _pnlCancelPhone.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)_errorProvider).EndInit();
             ResumeLayout(false);
         }
 

@@ -68,9 +68,9 @@ namespace GestionCirugiaPlastica.WinForms
             _btnSave.FlatStyle = FlatStyle.Flat;
             _btnSave.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnSave.ForeColor = Color.White;
-            _btnSave.Location = new Point(273, 10);
+            _btnSave.Location = new Point(241, 10);
             _btnSave.Name = "_btnSave";
-            _btnSave.Size = new Size(128, 44);
+            _btnSave.Size = new Size(142, 44);
             _btnSave.TabIndex = 0;
             _btnSave.Text = "Guardar";
             _btnSave.UseVisualStyleBackColor = false;
@@ -81,9 +81,9 @@ namespace GestionCirugiaPlastica.WinForms
             _btnCancel.Dock = DockStyle.Right;
             _btnCancel.FlatStyle = FlatStyle.Flat;
             _btnCancel.Font = new Font("Segoe UI", 10F);
-            _btnCancel.Location = new Point(401, 10);
+            _btnCancel.Location = new Point(383, 10);
             _btnCancel.Name = "_btnCancel";
-            _btnCancel.Size = new Size(123, 44);
+            _btnCancel.Size = new Size(141, 44);
             _btnCancel.TabIndex = 1;
             _btnCancel.Text = "Cancelar";
             // 

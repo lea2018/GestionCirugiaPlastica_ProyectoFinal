@@ -29,9 +29,9 @@ namespace GestionCirugiaPlastica.WinForms
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
             _root = new Panel();
             _loginCard = new Panel();
             _btnPublicNews = new Button();
@@ -107,7 +107,6 @@ namespace GestionCirugiaPlastica.WinForms
             _root.SuspendLayout();
             _loginCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)_loginLogo).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)_loginErrorProvider).BeginInit();
             _workspacePanel.SuspendLayout();
             _content.SuspendLayout();
             _pageContent.SuspendLayout();
@@ -123,6 +122,7 @@ namespace GestionCirugiaPlastica.WinForms
             _menuFlow.SuspendLayout();
             _sidebarFooter.SuspendLayout();
             _brandPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)_loginErrorProvider).BeginInit();
             SuspendLayout();
             // 
             // _root
@@ -151,10 +151,10 @@ namespace GestionCirugiaPlastica.WinForms
             _loginCard.Controls.Add(_loginTitle);
             _loginCard.Controls.Add(_loginBrand);
             _loginCard.Controls.Add(_loginLogo);
-            _loginCard.Location = new Point(442, 130);
+            _loginCard.Location = new Point(442, 101);
             _loginCard.Name = "_loginCard";
             _loginCard.Padding = new Padding(42, 24, 42, 32);
-            _loginCard.Size = new Size(460, 530);
+            _loginCard.Size = new Size(462, 559);
             _loginCard.TabIndex = 0;
             // 
             // _btnPublicNews
@@ -165,9 +165,9 @@ namespace GestionCirugiaPlastica.WinForms
             _btnPublicNews.FlatStyle = FlatStyle.Flat;
             _btnPublicNews.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnPublicNews.ForeColor = Color.FromArgb(158, 110, 121);
-            _btnPublicNews.Location = new Point(236, 448);
+            _btnPublicNews.Location = new Point(230, 448);
             _btnPublicNews.Name = "_btnPublicNews";
-            _btnPublicNews.Size = new Size(182, 38);
+            _btnPublicNews.Size = new Size(188, 38);
             _btnPublicNews.TabIndex = 6;
             _btnPublicNews.Text = "Noticias";
             _btnPublicNews.UseVisualStyleBackColor = false;
@@ -180,9 +180,9 @@ namespace GestionCirugiaPlastica.WinForms
             _btnPublicBooking.FlatStyle = FlatStyle.Flat;
             _btnPublicBooking.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnPublicBooking.ForeColor = Color.FromArgb(158, 110, 121);
-            _btnPublicBooking.Location = new Point(42, 448);
+            _btnPublicBooking.Location = new Point(35, 448);
             _btnPublicBooking.Name = "_btnPublicBooking";
-            _btnPublicBooking.Size = new Size(182, 38);
+            _btnPublicBooking.Size = new Size(189, 38);
             _btnPublicBooking.TabIndex = 5;
             _btnPublicBooking.Text = "Agendar cita";
             _btnPublicBooking.UseVisualStyleBackColor = false;
@@ -195,9 +195,9 @@ namespace GestionCirugiaPlastica.WinForms
             _btnRegister.FlatStyle = FlatStyle.Flat;
             _btnRegister.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnRegister.ForeColor = Color.FromArgb(158, 110, 121);
-            _btnRegister.Location = new Point(42, 396);
+            _btnRegister.Location = new Point(35, 396);
             _btnRegister.Name = "_btnRegister";
-            _btnRegister.Size = new Size(376, 38);
+            _btnRegister.Size = new Size(383, 38);
             _btnRegister.TabIndex = 4;
             _btnRegister.Text = "Crear cuenta de paciente";
             _btnRegister.UseVisualStyleBackColor = false;
@@ -209,9 +209,9 @@ namespace GestionCirugiaPlastica.WinForms
             _btnLogin.FlatStyle = FlatStyle.Flat;
             _btnLogin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnLogin.ForeColor = Color.White;
-            _btnLogin.Location = new Point(42, 336);
+            _btnLogin.Location = new Point(35, 336);
             _btnLogin.Name = "_btnLogin";
-            _btnLogin.Size = new Size(376, 46);
+            _btnLogin.Size = new Size(383, 46);
             _btnLogin.TabIndex = 3;
             _btnLogin.Text = "Iniciar sesión";
             _btnLogin.UseVisualStyleBackColor = false;
@@ -242,10 +242,10 @@ namespace GestionCirugiaPlastica.WinForms
             _loginPassword.BackColor = Color.White;
             _loginPassword.Font = new Font("Segoe UI", 11F);
             _loginPassword.ForeColor = Color.FromArgb(54, 56, 58);
-            _loginPassword.Location = new Point(42, 244);
+            _loginPassword.Location = new Point(35, 244);
             _loginPassword.Name = "_loginPassword";
             _loginPassword.PlaceholderText = "Contraseña";
-            _loginPassword.Size = new Size(288, 27);
+            _loginPassword.Size = new Size(295, 27);
             _loginPassword.TabIndex = 1;
             _loginPassword.UseSystemPasswordChar = true;
             // 
@@ -254,10 +254,10 @@ namespace GestionCirugiaPlastica.WinForms
             _loginUser.BackColor = Color.White;
             _loginUser.Font = new Font("Segoe UI", 11F);
             _loginUser.ForeColor = Color.FromArgb(54, 56, 58);
-            _loginUser.Location = new Point(42, 200);
+            _loginUser.Location = new Point(35, 200);
             _loginUser.Name = "_loginUser";
             _loginUser.PlaceholderText = "Usuario, correo, cédula o teléfono";
-            _loginUser.Size = new Size(376, 27);
+            _loginUser.Size = new Size(383, 27);
             _loginUser.TabIndex = 0;
             // 
             // _loginSubtitle
@@ -274,9 +274,9 @@ namespace GestionCirugiaPlastica.WinForms
             // 
             _loginTitle.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
             _loginTitle.ForeColor = Color.FromArgb(54, 56, 58);
-            _loginTitle.Location = new Point(0, 112);
+            _loginTitle.Location = new Point(10, 112);
             _loginTitle.Name = "_loginTitle";
-            _loginTitle.Size = new Size(460, 44);
+            _loginTitle.Size = new Size(442, 51);
             _loginTitle.TabIndex = 9;
             _loginTitle.Text = "Bienvenido";
             _loginTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -344,31 +344,31 @@ namespace GestionCirugiaPlastica.WinForms
             // 
             _mainGrid.AllowUserToAddRows = false;
             _mainGrid.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 233, 237);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(54, 56, 58);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(158, 110, 121);
-            dataGridViewCellStyle1.SelectionForeColor = Color.White;
-            _mainGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(248, 233, 237);
+            dataGridViewCellStyle7.ForeColor = Color.FromArgb(54, 56, 58);
+            dataGridViewCellStyle7.SelectionBackColor = Color.FromArgb(158, 110, 121);
+            dataGridViewCellStyle7.SelectionForeColor = Color.White;
+            _mainGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
             _mainGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             _mainGrid.BackgroundColor = Color.White;
             _mainGrid.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(158, 110, 121);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(158, 110, 121);
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            _mainGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(158, 110, 121);
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dataGridViewCellStyle8.ForeColor = Color.White;
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(158, 110, 121);
+            dataGridViewCellStyle8.SelectionForeColor = Color.White;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.True;
+            _mainGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             _mainGrid.ColumnHeadersHeight = 44;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(54, 56, 58);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(158, 110, 121);
-            dataGridViewCellStyle3.SelectionForeColor = Color.White;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            _mainGrid.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle9.ForeColor = Color.FromArgb(54, 56, 58);
+            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(158, 110, 121);
+            dataGridViewCellStyle9.SelectionForeColor = Color.White;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            _mainGrid.DefaultCellStyle = dataGridViewCellStyle9;
             _mainGrid.Dock = DockStyle.Fill;
             _mainGrid.EnableHeadersVisualStyles = false;
             _mainGrid.GridColor = Color.FromArgb(235, 231, 230);
@@ -609,10 +609,10 @@ namespace GestionCirugiaPlastica.WinForms
             _dayAppointments.BackColor = Color.White;
             _dayAppointments.Dock = DockStyle.Fill;
             _dayAppointments.FlowDirection = FlowDirection.TopDown;
-            _dayAppointments.Location = new Point(18, 460);
+            _dayAppointments.Location = new Point(18, 443);
             _dayAppointments.Name = "_dayAppointments";
             _dayAppointments.Padding = new Padding(0, 8, 0, 0);
-            _dayAppointments.Size = new Size(264, 333);
+            _dayAppointments.Size = new Size(264, 350);
             _dayAppointments.TabIndex = 5;
             _dayAppointments.WrapContents = false;
             // 
@@ -623,7 +623,7 @@ namespace GestionCirugiaPlastica.WinForms
             _appointmentHeaderLabel.ForeColor = Color.FromArgb(54, 56, 58);
             _appointmentHeaderLabel.Location = new Point(18, 416);
             _appointmentHeaderLabel.Name = "_appointmentHeaderLabel";
-            _appointmentHeaderLabel.Size = new Size(264, 44);
+            _appointmentHeaderLabel.Size = new Size(264, 27);
             _appointmentHeaderLabel.TabIndex = 4;
             _appointmentHeaderLabel.Text = "Citas del día";
             _appointmentHeaderLabel.TextAlign = ContentAlignment.BottomLeft;
@@ -728,9 +728,9 @@ namespace GestionCirugiaPlastica.WinForms
             _rightProfile.Dock = DockStyle.Top;
             _rightProfile.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _rightProfile.ForeColor = Color.FromArgb(54, 56, 58);
-            _rightProfile.Location = new Point(104, 6);
+            _rightProfile.Location = new Point(85, 6);
             _rightProfile.Name = "_rightProfile";
-            _rightProfile.Size = new Size(70, 48);
+            _rightProfile.Size = new Size(101, 48);
             _rightProfile.TabIndex = 2;
             _rightProfile.Text = "Usuario\r\nRol";
             // 
@@ -742,9 +742,9 @@ namespace GestionCirugiaPlastica.WinForms
             _btnRightLogout.FlatStyle = FlatStyle.Flat;
             _btnRightLogout.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnRightLogout.ForeColor = Color.FromArgb(158, 110, 121);
-            _btnRightLogout.Location = new Point(174, 6);
+            _btnRightLogout.Location = new Point(186, 6);
             _btnRightLogout.Name = "_btnRightLogout";
-            _btnRightLogout.Size = new Size(90, 90);
+            _btnRightLogout.Size = new Size(78, 90);
             _btnRightLogout.TabIndex = 1;
             _btnRightLogout.Text = "Salir";
             _toolTip.SetToolTip(_btnRightLogout, "Cerrar sesión y volver al inicio");
@@ -760,7 +760,7 @@ namespace GestionCirugiaPlastica.WinForms
             _btnRightProfile.ForeColor = Color.FromArgb(158, 110, 121);
             _btnRightProfile.Location = new Point(0, 6);
             _btnRightProfile.Name = "_btnRightProfile";
-            _btnRightProfile.Size = new Size(104, 90);
+            _btnRightProfile.Size = new Size(85, 90);
             _btnRightProfile.TabIndex = 0;
             _btnRightProfile.Text = "Mi perfil";
             _toolTip.SetToolTip(_btnRightProfile, "Consultar y editar mi perfil de usuario");
@@ -818,7 +818,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navResumen.ForeColor = Color.FromArgb(158, 110, 121);
             _navResumen.Location = new Point(3, 13);
             _navResumen.Name = "_navResumen";
-            _navResumen.Size = new Size(207, 44);
+            _navResumen.Size = new Size(191, 44);
             _navResumen.TabIndex = 0;
             _navResumen.Tag = "Resumen";
             _navResumen.Text = "◈   Resumen";
@@ -837,7 +837,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navAgenda.ForeColor = Color.FromArgb(111, 105, 107);
             _navAgenda.Location = new Point(3, 63);
             _navAgenda.Name = "_navAgenda";
-            _navAgenda.Size = new Size(207, 44);
+            _navAgenda.Size = new Size(191, 44);
             _navAgenda.TabIndex = 1;
             _navAgenda.Tag = "Agenda";
             _navAgenda.Text = "▦   Agenda";
@@ -857,7 +857,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navPacientes.ForeColor = Color.FromArgb(111, 105, 107);
             _navPacientes.Location = new Point(3, 113);
             _navPacientes.Name = "_navPacientes";
-            _navPacientes.Size = new Size(207, 44);
+            _navPacientes.Size = new Size(191, 44);
             _navPacientes.TabIndex = 2;
             _navPacientes.Tag = "Pacientes";
             _navPacientes.Text = "♙   Pacientes";
@@ -876,7 +876,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navPagos.ForeColor = Color.FromArgb(111, 105, 107);
             _navPagos.Location = new Point(3, 163);
             _navPagos.Name = "_navPagos";
-            _navPagos.Size = new Size(207, 44);
+            _navPagos.Size = new Size(191, 44);
             _navPagos.TabIndex = 3;
             _navPagos.Tag = "Pagos";
             _navPagos.Text = "$   Pagos";
@@ -895,7 +895,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navCirugias.ForeColor = Color.FromArgb(111, 105, 107);
             _navCirugias.Location = new Point(3, 213);
             _navCirugias.Name = "_navCirugias";
-            _navCirugias.Size = new Size(207, 44);
+            _navCirugias.Size = new Size(191, 44);
             _navCirugias.TabIndex = 4;
             _navCirugias.Tag = "Cirugías";
             _navCirugias.Text = "✚   Cirugías";
@@ -914,7 +914,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navRecetas.ForeColor = Color.FromArgb(111, 105, 107);
             _navRecetas.Location = new Point(3, 263);
             _navRecetas.Name = "_navRecetas";
-            _navRecetas.Size = new Size(207, 44);
+            _navRecetas.Size = new Size(191, 44);
             _navRecetas.TabIndex = 5;
             _navRecetas.Tag = "Recetas";
             _navRecetas.Text = "Rx   Recetas";
@@ -933,7 +933,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navAseguradoras.ForeColor = Color.FromArgb(111, 105, 107);
             _navAseguradoras.Location = new Point(3, 313);
             _navAseguradoras.Name = "_navAseguradoras";
-            _navAseguradoras.Size = new Size(207, 44);
+            _navAseguradoras.Size = new Size(191, 44);
             _navAseguradoras.TabIndex = 6;
             _navAseguradoras.Tag = "Aseguradoras";
             _navAseguradoras.Text = "♡   Aseguradoras";
@@ -952,7 +952,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navConfiguracion.ForeColor = Color.FromArgb(111, 105, 107);
             _navConfiguracion.Location = new Point(3, 363);
             _navConfiguracion.Name = "_navConfiguracion";
-            _navConfiguracion.Size = new Size(207, 44);
+            _navConfiguracion.Size = new Size(191, 44);
             _navConfiguracion.TabIndex = 7;
             _navConfiguracion.Tag = "Configuración";
             _navConfiguracion.Text = "⚙   Configuración";
@@ -971,7 +971,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navExpedientes.ForeColor = Color.FromArgb(111, 105, 107);
             _navExpedientes.Location = new Point(3, 413);
             _navExpedientes.Name = "_navExpedientes";
-            _navExpedientes.Size = new Size(207, 44);
+            _navExpedientes.Size = new Size(191, 44);
             _navExpedientes.TabIndex = 8;
             _navExpedientes.Tag = "Expedientes";
             _navExpedientes.Text = "▤   Expedientes";
@@ -990,7 +990,7 @@ namespace GestionCirugiaPlastica.WinForms
             _navInicio.ForeColor = Color.FromArgb(111, 105, 107);
             _navInicio.Location = new Point(3, 463);
             _navInicio.Name = "_navInicio";
-            _navInicio.Size = new Size(207, 44);
+            _navInicio.Size = new Size(191, 44);
             _navInicio.TabIndex = 9;
             _navInicio.Tag = "Inicio";
             _navInicio.Text = "◈   Inicio";
@@ -1092,7 +1092,7 @@ namespace GestionCirugiaPlastica.WinForms
             _footerRoleLabel.Dock = DockStyle.Top;
             _footerRoleLabel.Font = new Font("Segoe UI", 9F);
             _footerRoleLabel.ForeColor = Color.FromArgb(158, 154, 155);
-            _footerRoleLabel.Location = new Point(0, 34);
+            _footerRoleLabel.Location = new Point(0, 40);
             _footerRoleLabel.Name = "_footerRoleLabel";
             _footerRoleLabel.Size = new Size(209, 24);
             _footerRoleLabel.TabIndex = 1;
@@ -1106,7 +1106,7 @@ namespace GestionCirugiaPlastica.WinForms
             _footerUserLabel.ForeColor = Color.FromArgb(54, 56, 58);
             _footerUserLabel.Location = new Point(0, 8);
             _footerUserLabel.Name = "_footerUserLabel";
-            _footerUserLabel.Size = new Size(209, 26);
+            _footerUserLabel.Size = new Size(209, 32);
             _footerUserLabel.TabIndex = 0;
             _footerUserLabel.Text = "Usuario";
             _footerUserLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -1163,12 +1163,15 @@ namespace GestionCirugiaPlastica.WinForms
             _brandIcon.ForeColor = Color.White;
             _brandIcon.Location = new Point(0, 4);
             _brandIcon.Name = "_brandIcon";
-            _brandIcon.Size = new Size(44, 44);
+            _brandIcon.Size = new Size(50, 44);
             _brandIcon.TabIndex = 0;
             _brandIcon.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // _loginErrorProvider
+            // 
             _loginErrorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
             _loginErrorProvider.ContainerControl = this;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
@@ -1184,7 +1187,6 @@ namespace GestionCirugiaPlastica.WinForms
             _loginCard.ResumeLayout(false);
             _loginCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)_loginLogo).EndInit();
-            ((System.ComponentModel.ISupportInitialize)_loginErrorProvider).EndInit();
             _workspacePanel.ResumeLayout(false);
             _content.ResumeLayout(false);
             _pageContent.ResumeLayout(false);
@@ -1202,6 +1204,7 @@ namespace GestionCirugiaPlastica.WinForms
             _menuFlow.ResumeLayout(false);
             _sidebarFooter.ResumeLayout(false);
             _brandPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)_loginErrorProvider).EndInit();
             ResumeLayout(false);
         }
 
