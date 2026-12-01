@@ -14,14 +14,8 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.io.IOException
-import java.security.SecureRandom
-import java.security.cert.X509Certificate
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
-import javax.net.ssl.HostnameVerifier
-import javax.net.ssl.SSLContext
-import javax.net.ssl.TrustManager
-import javax.net.ssl.X509TrustManager
 
 /**
  * Cliente Retrofit/OkHttp con detección automática USB (adb reverse) -> Wi-Fi:
@@ -93,8 +87,7 @@ object ApiClient {
     private fun buildCandidates(): List<EndpointCandidate> {
         val wifiHost = getWifiHost()
         val list = mutableListOf(
-            EndpointCandidate(localHttpUrl, USB_CONNECT_TIMEOUT_SECONDS),
-            EndpointCandidate(localHttpsUrl, USB_CONNECT_TIMEOUT_SECONDS)
+            EndpointCandidate(localHttpUrl, USB_CONNECT_TIMEOUT_SECONDS)
         )
         "http://$wifiHost:5258/".toHttpUrlOrNull()?.let {
             list.add(EndpointCandidate(it, WIFI_CONNECT_TIMEOUT_SECONDS))
@@ -102,6 +95,7 @@ object ApiClient {
         "https://$wifiHost:7214/".toHttpUrlOrNull()?.let {
             list.add(EndpointCandidate(it, WIFI_CONNECT_TIMEOUT_SECONDS))
         }
+        list.add(EndpointCandidate(localHttpsUrl, USB_CONNECT_TIMEOUT_SECONDS))
         return list
     }
 
@@ -168,23 +162,6 @@ object ApiClient {
     }
 
     private fun createDevOkHttpClient(): OkHttpClient {
-        val trustAllDevCerts = object : X509TrustManager {
-            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-            override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-            override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
-        }
-
-        val sslContext = SSLContext.getInstance("TLS").apply {
-            init(null, arrayOf<TrustManager>(trustAllDevCerts), SecureRandom())
-        }
-
-        val devHostnameVerifier = HostnameVerifier { hostname, _ ->
-            hostname.equals("10.0.2.2", ignoreCase = true) ||
-                hostname.equals("localhost", ignoreCase = true) ||
-                hostname.equals("127.0.0.1", ignoreCase = true) ||
-                hostname.equals(getWifiHost(), ignoreCase = true)
-        }
-
         val logging = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) {
                 HttpLoggingInterceptor.Level.BASIC
@@ -194,8 +171,6 @@ object ApiClient {
         }
 
         return OkHttpClient.Builder()
-            .sslSocketFactory(sslContext.socketFactory, trustAllDevCerts)
-            .hostnameVerifier(devHostnameVerifier)
             .addInterceptor(authBearerInterceptor)
             .addInterceptor(autoTransportInterceptor)
             .addInterceptor(logging)

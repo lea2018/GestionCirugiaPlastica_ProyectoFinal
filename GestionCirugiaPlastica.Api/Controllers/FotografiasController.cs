@@ -26,7 +26,7 @@ public class FotografiasController(
     }
 
     [HttpPost("cirugia/{cirugiaId:int}/archivo")]
-    [RequestSizeLimit(9 * 1024 * 1024)]
+    [RequestSizeLimit(8 * 1024 * 1024)]
     public async Task<IActionResult> Subir(int cirugiaId, IFormFile archivo, [FromForm] string? descripcion)
     {
         if (archivo is null || archivo.Length == 0) return BadRequest(new { message = "Selecciona una imagen." });
@@ -45,6 +45,12 @@ public class FotografiasController(
             0 => ".jpg",
             1 => ".png",
             _ => ".webp"
+        };
+        var contentType = extension switch
+        {
+            ".jpg" => "image/jpeg",
+            ".png" => "image/png",
+            _ => "image/webp"
         };
 
         await using var db = await contextFactory.CreateDbContextAsync();
@@ -67,7 +73,7 @@ public class FotografiasController(
             {
                 Fecha = DateTime.Now,
                 CirugiaId = cirugiaId,
-                Tipo = archivo.ContentType,
+                Tipo = contentType,
                 RutaArchivo = $"uploads/cirugias/{filename}",
                 Descripcion = string.IsNullOrWhiteSpace(descripcion) ? null : descripcion.Trim()
             };
@@ -88,9 +94,18 @@ public class FotografiasController(
         }
         catch
         {
-            if (System.IO.File.Exists(fullPath)) System.IO.File.Delete(fullPath);
+            EliminarArchivoSeguro(baseDirectory, filename);
             throw;
         }
+    }
+
+    private static void EliminarArchivoSeguro(string baseDirectory, string safeFileName)
+    {
+        var fileOnly = Path.GetFileName(safeFileName);
+        if (string.IsNullOrEmpty(fileOnly)) return;
+        var resolvedPath = Path.GetFullPath(Path.Combine(baseDirectory, fileOnly));
+        if (resolvedPath.StartsWith(baseDirectory, StringComparison.Ordinal) && System.IO.File.Exists(resolvedPath))
+            System.IO.File.Delete(resolvedPath);
     }
 
     [HttpGet("archivo/{id:int}")]

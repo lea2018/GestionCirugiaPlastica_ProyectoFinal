@@ -539,7 +539,7 @@
     {
         try
         {
-            await using var stream = args.File.OpenReadStream(20 * 1024 * 1024);
+            await using var stream = args.File.OpenReadStream(8 * 1024 * 1024);
             using var buffer = new MemoryStream();
             await stream.CopyToAsync(buffer);
             using var form = new MultipartFormDataContent();
@@ -555,7 +555,7 @@
             if (response.IsSuccessStatusCode) await CargarExpedienteAsync();
         }
         catch (IOException) { _status = "No se pudo leer el archivo seleccionado."; }
-        catch (InvalidOperationException) { _status = "El documento supera el límite de 20 MB."; }
+        catch (InvalidOperationException) { _status = "El documento supera el límite de 8 MB."; }
     }
 
     private async Task AbrirDocumentoAsync(DocumentoDto documento)

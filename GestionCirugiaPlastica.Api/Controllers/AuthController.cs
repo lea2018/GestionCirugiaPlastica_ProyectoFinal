@@ -85,7 +85,7 @@ public class AuthController(
         if (string.IsNullOrWhiteSpace(fullName) || fullName.Length > 250)
             return BadRequest(new { message = "Ingresa tu nombre completo (máximo 250 caracteres)." });
         if (string.IsNullOrWhiteSpace(username) || username.Length is < 3 or > 100 ||
-            !Regex.IsMatch(username, @"^[\p{L}\p{N}._-]+$"))
+            !Regex.IsMatch(username, @"^[\p{L}\p{N}._-]+$", RegexOptions.None, TimeSpan.FromMilliseconds(250)))
             return BadRequest(new { message = "El nombre de usuario debe tener 3 a 100 caracteres y usar solo letras, números, punto, guion o guion bajo." });
         if (string.IsNullOrWhiteSpace(request.Password) || request.Password.Length < 12)
             return BadRequest(new { message = "La contraseña debe tener al menos 12 caracteres." });

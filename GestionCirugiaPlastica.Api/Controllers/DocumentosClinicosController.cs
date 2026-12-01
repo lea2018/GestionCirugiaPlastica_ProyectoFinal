@@ -12,14 +12,14 @@ namespace GestionCirugiaPlastica.Api.Controllers;
 [Route("api/DocumentosClinicos")]
 public sealed class DocumentosClinicosController(IDbContextFactory<GestionCirugiaPlasticaContext> factory, IWebHostEnvironment environment) : ControllerBase
 {
-    private const long MaxBytes = 20 * 1024 * 1024;
+    private const long MaxBytes = 8 * 1024 * 1024;
 
     [HttpPost("paciente/{pacienteId:int}")]
-    [RequestSizeLimit(21 * 1024 * 1024)]
+    [RequestSizeLimit(8 * 1024 * 1024)]
     public async Task<IActionResult> Subir(int pacienteId, IFormFile archivo, [FromForm] string categoria, [FromForm] string? descripcion, [FromForm] int? cirugiaId, [FromForm] int? consultaId)
     {
         if (archivo is null || archivo.Length == 0) return BadRequest(new { message = "Selecciona un documento." });
-        if (archivo.Length > MaxBytes) return BadRequest(new { message = "El documento no puede superar 20 MB." });
+        if (archivo.Length > MaxBytes) return BadRequest(new { message = "El documento no puede superar 8 MB." });
         var fileType = archivo.ContentType?.ToLowerInvariant() switch
         {
             "application/pdf" => 0,
@@ -35,6 +35,13 @@ public sealed class DocumentosClinicosController(IDbContextFactory<GestionCirugi
             1 => ".jpg",
             2 => ".png",
             _ => ".webp"
+        };
+        var contentType = extension switch
+        {
+            ".pdf" => "application/pdf",
+            ".jpg" => "image/jpeg",
+            ".png" => "image/png",
+            _ => "image/webp"
         };
         var categorias = new[] { "Laboratorio", "Estudio", "Consentimiento", "Otro" };
         if (!categorias.Contains(categoria, StringComparer.OrdinalIgnoreCase)) return BadRequest(new { message = "Categoría de documento no válida." });
@@ -60,7 +67,7 @@ public sealed class DocumentosClinicosController(IDbContextFactory<GestionCirugi
             {
                 PacienteId = pacienteId, CirugiaId = cirugiaId, ConsultaId = consultaId,
                 Categoria = categorias.First(x => x.Equals(categoria, StringComparison.OrdinalIgnoreCase)),
-                NombreArchivo = Path.GetFileName(archivo.FileName), ContentType = archivo.ContentType,
+                NombreArchivo = Path.GetFileName(archivo.FileName), ContentType = contentType,
                 RutaArchivo = filename, Descripcion = string.IsNullOrWhiteSpace(descripcion) ? null : descripcion.Trim(),
                 FechaCarga = DateTime.UtcNow, UsuarioId = userId
             };
@@ -72,9 +79,18 @@ public sealed class DocumentosClinicosController(IDbContextFactory<GestionCirugi
         }
         catch
         {
-            if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+            EliminarArchivoSeguro(baseDirectory, filename);
             throw;
         }
+    }
+
+    private static void EliminarArchivoSeguro(string baseDirectory, string safeFileName)
+    {
+        var fileOnly = Path.GetFileName(safeFileName);
+        if (string.IsNullOrEmpty(fileOnly)) return;
+        var fullPath = Path.GetFullPath(Path.Combine(baseDirectory, fileOnly));
+        if (fullPath.StartsWith(baseDirectory, StringComparison.Ordinal) && System.IO.File.Exists(fullPath))
+            System.IO.File.Delete(fullPath);
     }
 
     [HttpGet("{id:int}/archivo")]
