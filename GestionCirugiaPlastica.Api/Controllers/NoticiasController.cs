@@ -48,7 +48,7 @@ public sealed class NoticiasController(IDbContextFactory<GestionCirugiaPlasticaC
             Resumen = string.IsNullOrWhiteSpace(request.Resumen) ? null : request.Resumen.Trim(),
             Contenido = request.Contenido.Trim(),
             FechaPublicacion = DateTime.Now,
-            Publicada = request.Publicada,
+            Publicada = request.Publicada ?? false,
             CreadaPorUsuarioId = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null
         };
         await using var db = await contextFactory.CreateDbContextAsync();
@@ -65,11 +65,12 @@ public sealed class NoticiasController(IDbContextFactory<GestionCirugiaPlasticaC
         await using var db = await contextFactory.CreateDbContextAsync();
         var noticia = await db.Noticias.FirstOrDefaultAsync(n => n.NoticiaId == id);
         if (noticia is null) return NotFound();
+        var publicada = request.Publicada ?? false;
         noticia.Titulo = request.Titulo.Trim();
         noticia.Resumen = string.IsNullOrWhiteSpace(request.Resumen) ? null : request.Resumen.Trim();
         noticia.Contenido = request.Contenido.Trim();
-        noticia.Publicada = request.Publicada;
-        if (request.Publicada && noticia.FechaPublicacion > DateTime.Now)
+        noticia.Publicada = publicada;
+        if (publicada && noticia.FechaPublicacion > DateTime.Now)
             noticia.FechaPublicacion = DateTime.Now;
         await db.SaveChangesAsync();
         return NoContent();
@@ -82,6 +83,6 @@ public sealed class NoticiasController(IDbContextFactory<GestionCirugiaPlasticaC
         [Required, StringLength(200)] public string Titulo { get; set; } = "";
         [StringLength(500)] public string? Resumen { get; set; }
         [Required, StringLength(10000)] public string Contenido { get; set; } = "";
-        public bool Publicada { get; set; }
+        public bool? Publicada { get; set; }
     }
 }

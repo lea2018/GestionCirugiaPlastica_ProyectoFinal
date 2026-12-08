@@ -4,6 +4,7 @@ using GestionCirugiaPlastica.Infrastructure.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 namespace GestionCirugiaPlastica.API.Controllers;
 
@@ -272,7 +273,7 @@ public class CitasController : ControllerBase
 
     public sealed record SolicitudCitaPublica(
         string Nombre, string Apellido, string? Cedula, string? Telefono, string? Email,
-        DateTime Fecha, string TipoCita, string? Observaciones);
+        [property: JsonRequired] DateTime Fecha, string TipoCita, string? Observaciones);
 
     public sealed record CancelacionPublica(string? CodigoGestion, string? Cedula, string? Telefono);
 

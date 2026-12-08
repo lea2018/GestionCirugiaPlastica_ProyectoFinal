@@ -4,6 +4,7 @@ using GestionCirugiaPlastica.Infrastructure.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using System.Text.Json.Serialization;
 
 namespace GestionCirugiaPlastica.Api.Controllers;
 
@@ -220,6 +221,6 @@ public sealed class PortalPacienteController(
         TieneSeguro = false
     };
 
-    public sealed record SolicitudCita(DateTime Fecha, string? TipoCita, string? Observaciones);
-    public sealed record ModificacionCita(DateTime Fecha);
+    public sealed record SolicitudCita([property: JsonRequired] DateTime Fecha, string? TipoCita, string? Observaciones);
+    public sealed record ModificacionCita([property: JsonRequired] DateTime Fecha);
 }
