@@ -112,7 +112,7 @@ using (var scope = app.Services.CreateScope())
 {
     var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<GestionCirugiaPlasticaContext>>();
     await using var context = await factory.CreateDbContextAsync();
-    context.Database.EnsureCreated();
+    await context.Database.EnsureCreatedAsync();
 
     // Restablece las contraseñas de las cuentas de demostración con el mismo
     // PasswordHasher<Usuario> que valida AuthController durante el login.
@@ -159,7 +159,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+await app.RunAsync();
 
 static void QuitarNavegacionParaOpenApi(JsonTypeInfo typeInfo)
 {
