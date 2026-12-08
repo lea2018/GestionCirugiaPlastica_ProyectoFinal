@@ -40,15 +40,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Remove="Screens\MainForm.*.resx" />
-    <EmbeddedResource Include="Screens\MainForm.AdminModules.resx" />
-    <EmbeddedResource Include="Screens\MainForm.Authentication.resx" />
-    <EmbeddedResource Include="Screens\MainForm.ClinicalModules.resx" />
-    <EmbeddedResource Include="Screens\MainForm.Common.resx" />
-    <EmbeddedResource Include="Screens\MainForm.DashboardAndLists.resx" />
-    <EmbeddedResource Include="Screens\MainForm.Operations.resx" />
-    <EmbeddedResource Include="Screens\MainForm.PublicModules.resx" />
-    <EmbeddedResource Include="Screens\MainForm.RightPanel.resx" />
-    <EmbeddedResource Include="Screens\MainForm.Workspace.resx" />
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
