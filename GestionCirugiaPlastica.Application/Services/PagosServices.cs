@@ -194,9 +194,10 @@ public class PagosServices(
 
             return Result.Success();
         }
-        catch (DbUpdateException)
+        catch (DbUpdateException ex)
         {
-            return Result.Failure(ErrorAlGuardar);
+            var detalle = ex.InnerException?.Message ?? ex.Message;
+            return Result.Failure(new Error("Pago.ErrorAlGuardar", $"No se pudo guardar el pago: {detalle}"));
         }
     }
 
@@ -452,7 +453,8 @@ public class PagosServices(
         }
         catch (Exception ex) when (ex is DbUpdateException or DbException)
         {
-            return Result.Failure(ErrorAlEliminar);
+            var detalle = ex.InnerException?.Message ?? ex.Message;
+            return Result.Failure(new Error("Pago.ErrorAlEliminar", $"No se pudo eliminar el pago: {detalle}"));
         }
     }
 }

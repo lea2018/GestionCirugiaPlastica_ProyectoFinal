@@ -166,63 +166,16 @@ internal partial class MainForm
 
     private async Task RegisterPatient()
     {
-        using var form = new EntityDialog("Crear cuenta de paciente");
-
-        var fullName = form.AddText("Nombre completo *");
-        var username = form.AddText("Nombre de usuario *");
-        var password = form.AddText("Contraseña (mínimo 12 caracteres) *");
-
-        password.UseSystemPasswordChar = true;
-
-        var email = form.AddText("Correo electrónico (opcional)");
-        var cedula = form.AddText("Cédula (opcional)");
-        var phone = form.AddText("Teléfono (opcional)");
-
+        using var form = new Forms.PatientRegisterForm();
         if (form.ShowDialog(this) != DialogResult.OK)
             return;
-
-        if (string.IsNullOrWhiteSpace(fullName.Text) ||
-            username.Text.Trim().Length is < 3 or > 100 ||
-            password.Text.Length < 12)
-        {
-            MessageBox.Show(
-                this,
-                "Completa el nombre, un usuario de 3 a 100 caracteres y una contraseña de al menos 12 caracteres.",
-                "Validación",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
-            return;
-        }
-
-        if (username.Text.Any(char.IsWhiteSpace) ||
-            username.Text.Any(c =>
-                !(char.IsLetterOrDigit(c) || c is '.' or '_' or '-')))
-        {
-            MessageBox.Show(
-                this,
-                "El nombre de usuario solo puede incluir letras, números, punto, guion y guion bajo.",
-                "Validación",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
-            return;
-        }
 
         try
         {
             await _api.SendAsync(
                 HttpMethod.Post,
                 "api/Auth/register",
-                new
-                {
-                    NombreCompleto = fullName.Text.Trim(),
-                    NombreUsuario = username.Text.Trim(),
-                    Password = password.Text,
-                    Email = EmptyNull(email.Text),
-                    Cedula = EmptyNull(cedula.Text),
-                    Telefono = EmptyNull(phone.Text)
-                });
+                form.BuildPayload());
 
             MessageBox.Show(
                 this,

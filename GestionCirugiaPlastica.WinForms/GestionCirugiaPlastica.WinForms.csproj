@@ -19,6 +19,24 @@
     <Compile Update="Forms\PublicAppointmentForm.Designer.cs">
       <DependentUpon>PublicAppointmentForm.cs</DependentUpon>
     </Compile>
+    <Compile Update="Forms\PatientForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PatientForm.Designer.cs">
+      <DependentUpon>PatientForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\AppointmentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\AppointmentForm.Designer.cs">
+      <DependentUpon>AppointmentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\PatientRegisterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PatientRegisterForm.Designer.cs">
+      <DependentUpon>PatientRegisterForm.cs</DependentUpon>
+    </Compile>
     <Compile Update="Forms\EntityDialog.cs">
       <SubType>Form</SubType>
     </Compile>

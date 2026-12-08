@@ -1,6 +1,7 @@
 using System.Drawing;
 using System.Globalization;
 using System.Text.Json;
+using GestionCirugiaPlastica.WinForms.Forms;
 
 namespace GestionCirugiaPlastica.WinForms;
 
@@ -8,14 +9,9 @@ internal partial class MainForm
 {
     private async Task EditPatient(ApiPaciente? current)
     {
-        using var form = new EntityDialog(current is null ? "Registrar paciente" : "Editar paciente");
-        var first = form.AddText("Nombre", current?.Nombre); var last = form.AddText("Apellido", current?.Apellido);
-        var cedula = form.AddText("Cédula", current?.Cedula); var phone = form.AddText("Teléfono", current?.Telefono); var email = form.AddText("Correo", current?.Email);
-        var address = form.AddText("Dirección", current?.Direccion); var sex = form.AddText("Sexo", current?.Sexo);
-        var birth = form.AddDate("Fecha de nacimiento", current?.FechaNacimiento?.ToDateTime(TimeOnly.MinValue)); var insurance = form.AddCheck("Tiene seguro", current?.TieneSeguro ?? false);
+        using var form = new PatientForm(current);
         if (form.ShowDialog(this) != DialogResult.OK) return;
-        if (string.IsNullOrWhiteSpace(first.Text) || string.IsNullOrWhiteSpace(last.Text)) { MessageBox.Show(this, "Nombre y apellido son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
-        var payload = new { PacienteId = current?.PacienteId ?? 0, FechaRegistro = current?.FechaRegistro ?? DateTime.Now, Nombre = first.Text.Trim(), Apellido = last.Text.Trim(), Cedula = EmptyNull(cedula.Text), FechaNacimiento = birth.Checked ? birth.Value.Date.ToString("yyyy-MM-dd") : null, TieneSeguro = insurance.Checked, Sexo = EmptyNull(sex.Text), Telefono = EmptyNull(phone.Text), Email = EmptyNull(email.Text), Direccion = EmptyNull(address.Text) };
+        var payload = form.BuildPayload();
         await Run(async () => { await _api.SendAsync(current is null ? HttpMethod.Post : HttpMethod.Put, current is null ? "api/Pacientes" : $"api/Pacientes/{current.PacienteId}", payload); MessageBox.Show(this, "Paciente guardado correctamente.", "Tanger Clinic", MessageBoxButtons.OK, MessageBoxIcon.Information); await LoadSection("Pacientes"); });
     }
 
@@ -23,14 +19,9 @@ internal partial class MainForm
     {
         try { _patients = await _api.GetAsync<List<ApiPaciente>>("api/Pacientes"); }
         catch (Exception ex) { MessageBox.Show(this, UserMessage(ex), "No se pudo cargar pacientes", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-        using var form = new EntityDialog(current is null ? "Registrar cita" : "Editar cita");
-        var patient = form.AddChoice("Paciente", _patients.Select(p => new ChoiceItem(p.PacienteId, $"{p.Nombre} {p.Apellido} · #{p.PacienteId}")).ToList(), current?.PacienteId);
-        var date = form.AddDateTime("Fecha y hora", current?.Fecha ?? DateTime.Now.AddDays(1)); var type = form.AddText("Tipo de cita", current?.TipoCita);
-        var cost = form.AddText("Costo", current?.Costo.ToString("0.00") ?? "0.00"); var state = form.AddChoiceText("Estado", ["Pendiente", "Confirmada", "Llegó", "Atendida", "Completada", "Cancelada"], current?.Estado ?? "Pendiente");
-        var payment = form.AddChoiceText("Estado de pago", ["Pendiente", "Pagado", "Parcial"], current?.EstadoPago ?? "Pendiente"); var notes = form.AddText("Observaciones", current?.Observaciones, multiline: true);
+        using var form = new AppointmentForm(_patients, current);
         if (form.ShowDialog(this) != DialogResult.OK) return;
-        if (patient.SelectedItem is not ChoiceItem selected || !decimal.TryParse(cost.Text, out var amount)) { MessageBox.Show(this, "Selecciona un paciente e indica un costo válido.", "Validación"); return; }
-        var payload = new { CitaId = current?.CitaId ?? 0, Fecha = date.Value, PacienteId = selected.Id, TipoCita = EmptyNull(type.Text), Costo = amount, Estado = state.Text, EstadoPago = payment.Text, Observaciones = EmptyNull(notes.Text), CitaAnteriorId = current?.CitaAnteriorId };
+        var payload = form.BuildPayload();
         await Run(async () => { await _api.SendAsync(current is null ? HttpMethod.Post : HttpMethod.Put, current is null ? "api/Citas" : $"api/Citas/{current.CitaId}", payload); MessageBox.Show(this, "Cita guardada correctamente.", "Tanger Clinic", MessageBoxButtons.OK, MessageBoxIcon.Information); await LoadSection("Citas"); });
     }
 
